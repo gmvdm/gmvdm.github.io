@@ -2,37 +2,43 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2BT5EQGJDE"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-2BT5EQGJDE');
-</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2BT5EQGJDE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2BT5EQGJDE');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F9F9FF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
   <title>{{ page.title }} — ZoneSlider</title>
   <link rel="shortcut icon" href="/appicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Header -->
   <header class="header">
     <div class="header-nav">
       <a href="/" class="logo-group">
-        <img src="/appicon.png" alt="ZoneSlider Logo" class="logo-img">
-        <span class="logo-title">Zone<span class="gradient-text">Slider</span></span>
+        <img src="/appicon.png" alt="" width="36" height="36" class="logo-img">
+        <span class="logo-title">Zone<span class="brand-accent">Slider</span></span>
       </a>
-      <nav>
+      <nav aria-label="Primary">
         <a href="/privacy.html" class="nav-link" id="nav-privacy">Privacy Policy</a>
       </nav>
     </div>
   </header>
 
   <!-- Content -->
-  <main class="container">
+  <main id="main-content" class="container">
     <section class="privacy-section">
       <article class="privacy-content">
         {{ content }}
@@ -45,7 +51,7 @@
     <div class="footer-content">
       <div class="footer-left">
         <a href="/" class="footer-logo">
-          <img src="/appicon.png" alt="" class="footer-logo-img">
+          <img src="/appicon.png" alt="" width="24" height="24" class="footer-logo-img">
           <span>ZoneSlider</span>
         </a>
         <p class="copyright">&copy; 2026 ZoneSlider. All rights reserved.</p>
