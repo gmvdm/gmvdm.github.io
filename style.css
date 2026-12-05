@@ -1,5 +1,10 @@
 /* ZoneSlider Website Stylesheet — Aligned with ZoneSlider Material 3 Design System (DESIGN.md) */
 
+/* --- Cross-document View Transitions --- */
+@view-transition {
+  navigation: auto;
+}
+
 /* --- Layer ordering --- */
 @layer reset, base, theme, components, utilities;
 
@@ -242,18 +247,14 @@
       }
     }
 
-    /* Typography Tokens */
+    /* Typography Tokens (2 families + strict 3-size body scale) */
     --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-    --text-display: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
-    --text-h2: clamp(1.625rem, 1.25rem + 1.5vw, 2.25rem);
-    --text-h3: 1.1875rem;
-    --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4rem);
+    --text-heading: clamp(1.5rem, 1.25rem + 1.2vw, 2.125rem);
     --text-body: 1rem;
     --text-sm: 0.875rem;
-    --text-mono-label: 0.75rem;
 
     /* Spacing Scale (4px / 8px base matching 8dp grid) */
     --space-1: 0.25rem;
@@ -277,9 +278,9 @@
     --radius-lg: 24px;
     --radius-pill: 9999px;
 
-    /* Motion */
-    --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
-    --transition-standard: 250ms cubic-bezier(0.2, 0, 0, 1);
+    /* Motion (purpose-named tokens matching DESIGN.md) */
+    --motion-state-change: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    --motion-surface-enter: 240ms cubic-bezier(0.22, 1, 0.36, 1);
 
     /* Browser UI theming */
     accent-color: var(--primary);
@@ -306,6 +307,12 @@
     display: flex;
     flex-direction: column;
     background-color: var(--surface);
+    background-image: radial-gradient(
+      ellipse 80% 420px at 50% 0%,
+      color-mix(in oklab, var(--primary-container) 34%, transparent),
+      transparent 72%
+    );
+    background-repeat: no-repeat;
     color: var(--on-surface);
     font-family: var(--font-body);
     font-size: var(--text-body);
@@ -378,11 +385,37 @@
     position: sticky;
     inset-block-start: 0;
     z-index: 100;
-    background-color: var(--surface);
+    view-transition-name: site-header;
     background-color: color-mix(in oklab, var(--surface) 88%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-block-end: 1px solid var(--outline-variant);
+  }
+
+  /* Borderless at y = 0, frosted + hairline separated on scroll */
+  @keyframes header-scroll-elevate {
+    from {
+      background-color: transparent;
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      border-block-end-color: transparent;
+    }
+    to {
+      background-color: color-mix(in oklab, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-block-end-color: var(--outline-variant);
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .header {
+        animation: header-scroll-elevate linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 32px;
+      }
+    }
   }
 
   .header-nav {
@@ -419,7 +452,7 @@
 
   .logo-title {
     font-family: var(--font-display);
-    font-size: 1.1875rem;
+    font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--on-surface);
@@ -434,7 +467,7 @@
     font-weight: 500;
     color: var(--on-surface-variant);
     border-radius: var(--radius-sm);
-    transition: color var(--transition-fast), background-color var(--transition-fast);
+    transition: color var(--motion-state-change), background-color var(--motion-state-change);
   }
 
   .nav-link:hover {
@@ -444,12 +477,12 @@
 
   /* --- Hero Section --- */
   .hero-section {
-    padding-block: var(--space-12) var(--space-16);
+    padding-block: var(--space-8) var(--space-12);
   }
 
   @media (min-width: 868px) {
     .hero-section {
-      padding-block: var(--space-16) var(--space-24);
+      padding-block: var(--space-10) var(--space-16);
     }
   }
 
@@ -469,44 +502,19 @@
     box-shadow: var(--shadow-md);
   }
 
-  .app-badge-promo {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: 0.375rem var(--space-3);
-    background-color: var(--primary-container);
-    color: var(--on-primary-container);
-    border: 1px solid color-mix(in oklab, var(--primary) 22%, transparent);
-    border-radius: var(--radius-pill);
-    font-family: var(--font-mono);
-    font-size: var(--text-mono-label);
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .status-dot {
-    inline-size: 0.5rem;
-    block-size: 0.5rem;
-    border-radius: var(--radius-pill);
-    background-color: var(--primary);
-    flex-shrink: 0;
-  }
-
   .hero-title {
     font-size: var(--text-display);
     font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    max-inline-size: 18ch;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    max-inline-size: 16ch;
   }
 
   .hero-description {
-    font-size: var(--text-lead);
-    line-height: 1.55;
-    letter-spacing: -0.005em;
+    font-size: var(--text-body);
+    line-height: 1.6;
     color: var(--on-surface-variant);
-    max-inline-size: 54ch;
+    max-inline-size: 52ch;
   }
 
   /* --- Horological 24-Hour Time Ruler Motif --- */
@@ -516,19 +524,18 @@
     margin-block: var(--space-2);
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: var(--space-2);
     user-select: none;
   }
 
   .time-ruler-labels {
     display: flex;
     justify-content: space-between;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     color: var(--on-surface-variant);
-    letter-spacing: 0.04em;
   }
 
   .time-ruler-now-label {
@@ -539,7 +546,15 @@
   .time-ruler-track {
     position: relative;
     block-size: 0.875rem;
-    border-block-end: 1px solid var(--outline-variant);
+    border-block-end: 2px solid transparent;
+    border-image: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--solar-night) 55%, var(--outline-variant)) 0%,
+      color-mix(in oklab, var(--solar-dawn) 60%, var(--outline-variant)) 25%,
+      color-mix(in oklab, var(--primary) 55%, var(--outline-variant)) 50%,
+      color-mix(in oklab, var(--solar-dusk) 60%, var(--outline-variant)) 75%,
+      color-mix(in oklab, var(--solar-night) 55%, var(--outline-variant)) 100%
+    ) 1;
     background-image:
       repeating-linear-gradient(
         to right,
@@ -610,16 +625,16 @@
   }
 
   .funnel-title {
-    font-size: var(--text-h3);
+    font-size: var(--text-body);
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.35;
     letter-spacing: -0.015em;
   }
 
   .funnel-instruction {
     font-size: var(--text-sm);
     color: var(--on-surface-variant);
-    line-height: 1.55;
+    line-height: 1.5;
     max-inline-size: 60ch;
   }
 
@@ -629,7 +644,6 @@
     align-items: stretch;
     gap: var(--space-4);
     background-color: var(--surface-container);
-    border: 1px solid var(--outline-variant);
     border-radius: var(--radius-md);
     padding: var(--space-4);
   }
@@ -668,8 +682,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--font-mono);
-    font-size: var(--text-mono-label);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     flex-shrink: 0;
@@ -683,14 +697,14 @@
 
   .step-name {
     font-family: var(--font-display);
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.35;
     color: var(--on-surface);
   }
 
   .step-subtext {
-    font-size: 0.8125rem;
+    font-size: var(--text-sm);
     line-height: 1.4;
     color: var(--on-surface-variant);
   }
@@ -706,12 +720,12 @@
     background-color: var(--primary);
     color: var(--on-primary);
     font-family: var(--font-display);
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
     font-weight: 600;
     line-height: 1.25;
     border-radius: var(--radius-control);
     box-shadow: var(--shadow-sm);
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    transition: transform var(--motion-state-change), box-shadow var(--motion-state-change), filter var(--motion-state-change);
   }
 
   .btn-group-join:hover {
@@ -747,7 +761,7 @@
     justify-content: center;
     min-block-size: var(--touch-target);
     border-radius: var(--radius-control);
-    transition: transform var(--transition-fast), filter var(--transition-fast);
+    transition: transform var(--motion-state-change), filter var(--motion-state-change);
   }
 
   .play-store-btn:hover {
@@ -773,12 +787,15 @@
   }
 
   .email-fallback-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.25rem;
     color: var(--primary);
     font-weight: 500;
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
     text-underline-offset: 3px;
-    transition: color var(--transition-fast);
+    transition: color var(--motion-state-change);
   }
 
   .email-fallback-link:hover {
@@ -799,7 +816,7 @@
     border: 1px solid var(--outline);
     border-radius: var(--radius-pill);
     font-size: var(--text-sm);
-    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    transition: border-color var(--motion-state-change), background-color var(--motion-state-change);
   }
 
   .ios-secondary-strip:hover {
@@ -815,9 +832,10 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
+    min-block-size: 2.75rem;
     color: var(--primary);
     font-weight: 600;
-    transition: color var(--transition-fast), transform var(--transition-fast);
+    transition: color var(--motion-state-change), transform var(--motion-state-change);
   }
 
   .ios-strip-btn:hover {
@@ -857,17 +875,8 @@
     }
   }
 
-  .section-tag {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono-label);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--tertiary);
-  }
-
   .section-title {
-    font-size: var(--text-h2);
+    font-size: var(--text-heading);
     font-weight: 700;
     line-height: 1.18;
     letter-spacing: -0.025em;
@@ -897,7 +906,28 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-    transition: transform var(--transition-standard), border-color var(--transition-standard), box-shadow var(--transition-standard);
+    transition: transform var(--motion-surface-enter), border-color var(--motion-surface-enter), box-shadow var(--motion-surface-enter);
+  }
+
+  @keyframes card-scroll-reveal {
+    from {
+      opacity: 0.35;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .feature-card {
+        animation: card-scroll-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 22%;
+      }
+    }
   }
 
   /* Subtle solar-phase washes echoing TimeZoneListItem.kt */
@@ -954,14 +984,14 @@
   }
 
   .feature-card-title {
-    font-size: var(--text-h3);
-    font-weight: 600;
-    line-height: 1.3;
+    font-size: var(--text-body);
+    font-weight: 700;
+    line-height: 1.35;
     letter-spacing: -0.015em;
   }
 
   .feature-card-desc {
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
     color: var(--on-surface-variant);
     line-height: 1.6;
   }
@@ -1011,6 +1041,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
+    min-block-size: 2.75rem;
     font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 700;
@@ -1044,7 +1075,7 @@
     font-weight: 500;
     color: var(--on-surface-variant);
     border-radius: var(--radius-sm);
-    transition: color var(--transition-fast);
+    transition: color var(--motion-state-change);
   }
 
   .footer-link:hover {
@@ -1073,28 +1104,28 @@
   }
 
   .privacy-content h1 {
-    font-size: clamp(1.875rem, 1.4rem + 2vw, 2.5rem);
+    font-size: var(--text-display);
     font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
     color: var(--primary);
     margin-block-end: var(--space-6);
   }
 
   .privacy-content h2 {
-    font-size: 1.375rem;
+    font-size: var(--text-heading);
     font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
     margin-block: var(--space-8) var(--space-3);
     padding-block-end: var(--space-2);
     border-block-end: 1px solid var(--outline-variant);
   }
 
   .privacy-content h3 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    line-height: 1.3;
+    font-size: var(--text-body);
+    font-weight: 700;
+    line-height: 1.35;
     margin-block: var(--space-6) var(--space-2);
     color: var(--on-surface);
   }
@@ -1130,7 +1161,7 @@
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
     text-underline-offset: 3px;
-    transition: color var(--transition-fast);
+    transition: color var(--motion-state-change);
   }
 
   .privacy-content a:hover {
@@ -1154,8 +1185,17 @@
 
 /* --- Reduced Motion --- */
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
   html {
     scroll-behavior: auto;
+  }
+
+  .header,
+  .feature-card {
+    animation: none;
   }
 
   .btn-group-join,
@@ -1165,7 +1205,8 @@
   .ios-strip-btn,
   .nav-link,
   .footer-link,
-  .email-fallback-link {
+  .email-fallback-link,
+  .privacy-content a {
     transition: none;
   }
 
@@ -1189,7 +1230,6 @@
   .feature-card,
   .ios-secondary-strip,
   .privacy-content,
-  .app-badge-promo,
   .btn-group-join,
   .feature-icon-wrapper,
   .step-badge {
@@ -1204,7 +1244,6 @@
     border-color: ButtonText;
   }
 
-  .status-dot,
   .time-ruler-needle {
     background-color: Highlight;
   }
